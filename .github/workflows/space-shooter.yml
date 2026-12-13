@@ -1,0 +1,31 @@
+name: Update Space Shooter Commit Arcade
+
+on:
+  schedule:
+    - cron: '0 0 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main, master]
+    paths:
+      - '.github/workflows/space-shooter.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  update-space-shooter:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Generate Space Shooter Commit GIF
+        uses: czl9707/gh-space-shooter@v2
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          output-path: 'assets/space-shooter.gif'
+          strategy: 'random'
+          fps: '40'
+          no-amend: 'false'
